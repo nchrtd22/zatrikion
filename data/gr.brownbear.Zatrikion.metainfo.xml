@@ -35,6 +35,9 @@
     <content_attribute id="social-info">moderate</content_attribute>
   </content_rating>
   <releases>
+    <release version="0.2.1" date="2026-12-26">
+      <description><p>Fix Mistral Vibe coach detection inside bundled environments.</p></description>
+    </release>
     <release version="0.2.0" date="2026-12-26">
       <description><p>Variants, chat, two players with a chess clock, sounds, ratings and stats, and a Mistral Vibe AI coach option.</p></description>
     </release>

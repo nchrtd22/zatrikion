@@ -1,6 +1,7 @@
 name: Packages
-# Every push to main builds the packages. When the version in
-# zatrikion/__init__.py has no release yet, it also publishes one.
+# Validates version consistency across the three version files.
+# Package building moved to the Homebrew tap (nchrtd22/homebrew-tap),
+# which builds from the source tarball GitHub generates per tag.
 on:
   push:
     branches: [main]
@@ -11,12 +12,8 @@ permissions:
 jobs:
   version:
     runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.read.outputs.tag }}
-      new: ${{ steps.read.outputs.new }}
     steps:
       - uses: actions/checkout@v7
-      - id: read
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -25,71 +22,4 @@ jobs:
             { echo "::error::packaging/zatrikion.spec is not at version $version"; exit 1; }
           grep -Fq "<release version=\"$version\"" data/gr.brownbear.Zatrikion.metainfo.xml ||
             { echo "::error::the metainfo file has no release $version"; exit 1; }
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "new=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "new=true" >> "$GITHUB_OUTPUT"
-          fi
-
-  deb:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y make gettext dpkg-dev
-      - run: sh packaging/deb/build.sh
-      - uses: actions/upload-artifact@v7
-        with:
-          name: deb
-          path: dist/*.deb
-
-  appimage:
-    runs-on: ubuntu-latest
-    container: ubuntu:22.04
-    steps:
-      - run: apt-get update && apt-get install -y curl ca-certificates git make g++ gettext file
-      - uses: actions/checkout@v7
-      - run: sh packaging/appimage/build.sh
-      - uses: actions/upload-artifact@v7
-        with:
-          name: appimage
-          path: dist/*.AppImage
-
-  rpm:
-    strategy:
-      matrix:
-        fedora: [43, 44]
-    runs-on: ubuntu-latest
-    container: fedora:${{ matrix.fedora }}
-    steps:
-      - run: dnf -y install git make rpm-build rpmdevtools 'dnf-command(builddep)'
-      - uses: actions/checkout@v7
-      - run: dnf -y builddep packaging/zatrikion.spec
-      - run: |
-          make dist
-          mkdir -p "$PWD/build/SOURCES"
-          cp dist/*.tar.gz build/SOURCES/
-          spectool -g -C build/SOURCES packaging/zatrikion.spec
-          echo "9380ec671a1a3234cbbded1605381f5e7ff3a975fdf276b28bff1faa73c65033  build/SOURCES/chess-2.0.0-py3-none-any.whl" | sha256sum -c
-          rpmbuild -ba --define "_topdir $PWD/build" packaging/zatrikion.spec
-      - uses: actions/upload-artifact@v7
-        with:
-          name: rpm-fedora-${{ matrix.fedora }}
-          path: build/RPMS/noarch/*.rpm
-
-  release:
-    if: github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true'
-    needs: [version, deb, appimage, rpm]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          path: out
-      - run: |
-          mapfile -t files < <(find out -type f \( -name '*.rpm' -o -name '*.deb' -o -name '*.AppImage' \))
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes "${files[@]}"
-        env:
-          TAG: ${{ needs.version.outputs.tag }}
-          GH_TOKEN: ${{ github.token }}
+          echo "Version $version is consistent across all three files."

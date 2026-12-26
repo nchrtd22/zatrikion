@@ -2,4 +2,4 @@
 
 APP_ID = "gr.brownbear.Zatrikion"
 APP_NAME = "Zatrikion"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
