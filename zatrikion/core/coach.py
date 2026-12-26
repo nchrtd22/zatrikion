@@ -35,7 +35,20 @@ _SYSTEM = ("You are a friendly chess coach for a club player. Use only the facts
 
 def find_tool(name):
     local = os.path.expanduser(f"~/.local/bin/{name}")  # missing from desktop PATHs
-    return shutil.which(name) or (local if os.access(local, os.X_OK) else None)
+    path = shutil.which(name) or (local if os.access(local, os.X_OK) else None)
+    if not path:
+        return None
+    # Verify the binary is actually the expected tool, not an unrelated
+    # binary that happens to share the name (e.g. inside an AppImage bundle).
+    try:
+        result = subprocess.run([path, "--version"], capture_output=True,
+                                text=True, timeout=5)
+        output = (result.stdout + result.stderr).lower()
+        if name == "vibe" and "vibe" not in output:
+            return None
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    return path
 
 
 def available():
