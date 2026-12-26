@@ -1,5 +1,7 @@
 # Zatrikion
 
+> **Fork of [giannistolou/zatrikion](https://github.com/giannistolou/zatrikion).** This fork adds a Mistral Vibe coach option, fixes coach detection in bundled environments, and replaces the AppImage/deb/RPM packages with a Homebrew formula. See the [upstream repo](https://github.com/giannistolou/zatrikion) for the original project.
+
 **Play, then see where it went wrong.** A GNOME chess app for Lichess play, puzzles and game review with Stockfish on your own computer.
 
 *Zatrikion* (ζατρίκιον) is the Byzantine Greek word for chess.
@@ -46,33 +48,18 @@ Chess.com only offers a public, read-only API, so Zatrikion can read your finish
 
 ## Install
 
-Packages are attached to each [release](https://github.com/giannistolou/zatrikion/releases). Zatrikion is not on Flathub.
-
-**AppImage** (x86_64, includes Stockfish)
+**Homebrew** (Linux, via the [nchrtd22/tap](https://github.com/nchrtd22/homebrew-tap)):
 
 ```sh
-chmod +x Zatrikion-*.AppImage
-./Zatrikion-*.AppImage
+brew install nchrtd22/tap/zatrikion
 ```
 
-If it says FUSE is missing, run it with `--appimage-extract-and-run`.
-
-**Ubuntu 25.10 or newer** (deb). Older releases, including Debian 13 and Ubuntu 24.04, have a libadwaita that is too old: use the AppImage there.
-
-```sh
-sudo apt install ./zatrikion_*_all.deb
-```
-
-**Fedora** (RPM)
-
-```sh
-sudo dnf install ./zatrikion-*.noarch.rpm
-```
+Builds from source. After install, copy the desktop file and icon to `~/.local/share` (commands in the post-install caveats) to appear in your app launcher.
 
 **From source.** You need Python 3.11+, GTK 4, libadwaita 1.8+, PyGObject, pycairo, librsvg, libsecret, Stockfish and gettext (for Greek).
 
 ```sh
-git clone https://github.com/giannistolou/zatrikion
+git clone https://github.com/nchrtd22/zatrikion
 cd zatrikion
 ./run.sh         # creates .venv and installs python-chess the first time
 ./install.sh     # optional: add it to the app grid
@@ -83,7 +70,7 @@ cd zatrikion
 - Games, analysis and settings stay on your computer.
 - The Lichess sign-in token is kept in the system keyring.
 - The app talks to `lichess.org` and `api.chess.com`. It has no telemetry. Chat messages you type are sent to Lichess.
-- The optional coach is off by default. If you turn it on, it sends facts about your mistakes to Anthropic or OpenAI through your own Claude Code or Codex. It asks first.
+- The optional coach is off by default. If you turn it on, it sends facts about your mistakes to Anthropic, OpenAI or Mistral through your own Claude Code, Codex or Mistral Vibe CLI. It asks first.
 
 ## Development
 
@@ -99,11 +86,11 @@ make check PYTHON=.venv/bin/python    # tests, desktop file and metainfo
 | `zatrikion/core` | Lichess and Chess.com clients, analysis, storage. No GTK |
 | `zatrikion/ui` | GTK 4 and libadwaita screens |
 | `data` | Icons, fonts, desktop file, metainfo |
-| `packaging` | deb, AppImage and RPM build files |
+| `packaging` | RPM spec (used for version validation); AppImage/deb build files are no longer built by CI |
 | `website` | The landing page, built with Astro. `npm ci && npm run dev` |
-| `.github/workflows` | Tests and packages on every push to `main`; a release when the version is new |
+| `.github/workflows` | Tests and version validation on every push to `main` |
 
-To release, set the version in `zatrikion/__init__.py`, `packaging/zatrikion.spec` and the metainfo file, then push to `main`. GitHub builds the packages and publishes the release.
+To release, set the version in `zatrikion/__init__.py`, `packaging/zatrikion.spec` and the metainfo file, then push to `main` and tag the release. The Homebrew formula in [nchrtd22/homebrew-tap](https://github.com/nchrtd22/homebrew-tap) builds from the source tarball.
 
 ## Translations
 
