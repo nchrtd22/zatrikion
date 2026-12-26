@@ -138,6 +138,9 @@ class CoachTest(unittest.TestCase):
         self.assertEqual(claude[claude.index("--tools") + 1], "")
         codex = coach.command("codex", "codex", "s", "o")
         self.assertEqual(codex[codex.index("--sandbox") + 1], "read-only")
+        vibe = coach.command("vibe", "vibe", "s", "o")
+        self.assertEqual(vibe[vibe.index("--max-turns") + 1], "1")
+        self.assertIn("-p", vibe)
 
 
 class PuzzleTest(unittest.TestCase):

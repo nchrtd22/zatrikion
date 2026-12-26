@@ -1,4 +1,4 @@
-"""A button that asks the person's Claude Code or Codex for advice."""
+"""A button that asks the person's Claude Code, Codex or Mistral Vibe for advice."""
 
 from gi.repository import Adw, Gtk
 

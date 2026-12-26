@@ -521,7 +521,7 @@ class Window(Adw.ApplicationWindow):
                 "coach_tool", tools[r.get_selected() - 1] if r.get_selected() else ""))
             group.add(row)
         else:
-            group.add(Adw.ActionRow(title=_("Claude Code or Codex not found")))
+            group.add(Adw.ActionRow(title=_("Claude Code, Codex or Mistral Vibe not found")))
         page.add(group)
         dialog.present(self)
 

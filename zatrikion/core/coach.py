@@ -1,7 +1,7 @@
-"""Optional advice from the person's own Claude Code or Codex.
+"""Optional advice from the person's own Claude Code, Codex or Mistral Vibe.
 
-Neither tool searches for moves. They only reword facts that Stockfish and the
-rules in insights.py already found. The app launches the installed, unmodified
+None of the tools search for moves. They only reword facts that Stockfish and
+the rules in insights.py already found. The app launches the installed, unmodified
 command and never reads or stores its sign-in. The facts do leave the computer,
 so the interface asks first.
 """
@@ -15,8 +15,8 @@ import chess
 
 from ..i18n import _
 
-TOOLS = {"claude": "Claude Code", "codex": "Codex"}
-COMPANIES = {"claude": "Anthropic", "codex": "OpenAI"}
+TOOLS = {"claude": "Claude Code", "codex": "Codex", "vibe": "Mistral Vibe"}
+COMPANIES = {"claude": "Anthropic", "codex": "OpenAI", "vibe": "Mistral"}
 TIMEOUT = 180
 
 KIND_FACTS = {
@@ -87,11 +87,13 @@ def _describe(board, uci):
 
 
 def command(tool, path, system, out_file):
-    """Both run with tools off or read-only, and keep no session."""
+    """All run with tools off or read-only, and keep no session."""
     if tool == "claude":
         return [path, "-p", "--safe-mode", "--tools", "", "--strict-mcp-config",
                 "--no-session-persistence", "--output-format", "text",
                 "--system-prompt", system]
+    if tool == "vibe":
+        return [path, "-p", "--output", "text", "--max-turns", "1"]
     return [path, "exec", "--sandbox", "read-only", "--skip-git-repo-check",
             "--ephemeral", "--ignore-user-config", "--ignore-rules",
             "--output-last-message", out_file, "-"]
