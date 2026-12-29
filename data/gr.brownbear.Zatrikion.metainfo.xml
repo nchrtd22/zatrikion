@@ -10,6 +10,7 @@
   <developer id="gr.brownbear">
     <name>Giannis Apostolou</name>
   </developer>
+  <update_contact>zatrikion@brownbear.gr</update_contact>
   <description>
     <p>Play on Lichess, solve puzzles and review your games with Stockfish on your own computer.</p>
     <p xml:lang="el">Παίξε στο Lichess, λύσε γρίφους και ανάλυσε τις παρτίδες σου με το Stockfish στον υπολογιστή σου.</p>
@@ -22,13 +23,29 @@
     <p>Zatrikion is not affiliated with Lichess or Chess.com.</p>
   </description>
   <launchable type="desktop-id">gr.brownbear.Zatrikion.desktop</launchable>
-  <url type="homepage">https://github.com/giannistolou/zatrikion</url>
+  <url type="homepage">https://zatrikion.brownbear.gr</url>
   <url type="bugtracker">https://github.com/giannistolou/zatrikion/issues</url>
   <url type="vcs-browser">https://github.com/giannistolou/zatrikion</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#e9a93c</color>
+    <color type="primary" scheme_preference="dark">#2a1d14</color>
+  </branding>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/giannistolou/zatrikion/main/docs/screenshots/review.png</image>
-      <caption>Reviewing a game</caption>
+      <image>https://raw.githubusercontent.com/giannistolou/zatrikion/v0.2.0/docs/screenshots/play.png</image>
+      <caption>Start a game on Lichess or on this computer</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/giannistolou/zatrikion/v0.2.0/docs/screenshots/review.png</image>
+      <caption>Review a game with Stockfish</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/giannistolou/zatrikion/v0.2.0/docs/screenshots/games.png</image>
+      <caption>Your games from Lichess and Chess.com</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/giannistolou/zatrikion/v0.2.0/docs/screenshots/stats.png</image>
+      <caption>Follow how you improve</caption>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1">
