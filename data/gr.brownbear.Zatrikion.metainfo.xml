@@ -52,6 +52,17 @@
     <content_attribute id="social-info">moderate</content_attribute>
   </content_rating>
   <releases>
+    <release version="0.2.2" date="2026-12-26">
+      <description>
+        <ul>
+          <li>Follows GNOME style, so the system accent color, font and Large Text apply</li>
+          <li>Quick Match with more time controls</li>
+          <li>Older games are analyzed in the background</li>
+          <li>Sounds when a game starts and ends</li>
+          <li>Mistral Vibe as an AI coach option, alongside Claude Code and Codex</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-12-26">
       <description><p>Fix Mistral Vibe coach detection inside bundled environments.</p></description>
     </release>

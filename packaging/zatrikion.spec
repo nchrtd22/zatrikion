@@ -1,5 +1,5 @@
 Name:           zatrikion
-Version:        0.2.1
+Version:        0.2.2
 Release:        1%{?dist}
 Summary:        Play on Lichess and review your games with Stockfish
 # python-chess (bundled) is GPL-3.0-or-later
